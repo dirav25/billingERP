@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>S S Textile ERP V4</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+<div class="brand">
+
+<div class="logo-box">
+SS
+</div>
+
+<div>
+<h2>S S TEXTILE</h2>
+<p>Precision In Every Stitch</p>
+</div>
+
+</div>
+
+<nav>
+
+<button class="menu-btn active">
+📊 Dashboard
+</button>
+
+<button class="menu-btn">
+👥 Customers
+</button>
+
+<button class="menu-btn">
+🧾 Invoices
+</button>
+
+<button class="menu-btn">
+📈 Reports
+</button>
+
+<button class="menu-btn">
+⚙ Settings
+</button>
+
+</nav>
+
+<div class="company-card">
+
+<h4>Company Profile</h4>
+
+<p>
+GSTIN
+<br>
+24BRXPM6996G1ZT
+</p>
+
+<p>
+Plot No. 296-2-3B
+<br>
+GIDC Umbergaon
+<br>
+Valsad Gujarat
+</p>
+
+</div>
+
+</aside>
+
+<!-- MAIN -->
+
+<div class="main-content">
+
+<!-- TOPBAR -->
+
+<header class="topbar">
+
+<div>
+
+<h1>
+Welcome Back
+</h1>
+
+<p>
+S S Textile ERP Dashboard
+</p>
+
+</div>
+
+<div class="top-actions">
+
+<button id="newInvoiceBtn">
++ New Invoice
+</button>
+
+<button id="backupBtn">
+Backup
+</button>
+
+<button id="restoreBtn">
+Restore
+</button>
+
+</div>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-left">
+
+<h2>
+S S TEXTILE
+</h2>
+
+<h3>
+Precision In Every Stitch
+</h3>
+
+<p>
+Quality Stitching • Timely Delivery • Trusted Partnership
+</p>
+
+</div>
+
+<div class="hero-right">
+
+<div class="hero-stat">
+<span>500+</span>
+<p>Orders Completed</p>
+</div>
+
+<div class="hero-stat">
+<span>100+</span>
+<p>Business Clients</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- DASHBOARD -->
+
+<section class="dashboard">
+
+<div class="dash-card">
+
+<h3>Today's Business</h3>
+
+<h1 id="todaySales">
+₹0
+</h1>
+
+</div>
+
+<div class="dash-card">
+
+<h3>Monthly Revenue</h3>
+
+<h1 id="monthSales">
+₹0
+</h1>
+
+</div>
+
+<div class="dash-card">
+
+<h3>Active Clients</h3>
+
+<h1 id="totalCustomers">
+0
+</h1>
+
+</div>
+
+<div class="dash-card">
+
+<h3>Invoices Generated</h3>
+
+<h1 id="totalInvoices">
+0
+</h1>
+
+</div>
+
+</section>
+
+<!-- WORKSPACE -->
+
+<section class="workspace">
+
+<!-- LEFT -->
+
+<div class="panel">
+
+<div class="card">
+
+<h2>Customer Information</h2>
+
+<input
+id="customerSearch"
+placeholder="Search Customer">
+
+<select id="customerList">
+<option>Select Customer</option>
+</select>
+
+<input
+id="customerName"
+placeholder="Customer Name">
+
+<input
+id="customerMobile"
+placeholder="Mobile Number">
+
+<input
+id="customerGST"
+placeholder="GST Number">
+
+<textarea
+id="customerAddress"
+rows="4"
+placeholder="Customer Address">
+</textarea>
+
+<div class="btn-row">
+
+<button id="saveCustomerBtn">
+Save
+</button>
+
+<button id="deleteCustomerBtn">
+Delete
+</button>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Invoice Details</h2>
+
+<input id="invoiceNo" readonly>
+
+<input id="invoiceDate" type="date">
+
+<select id="invoiceStatus">
+
+<option>Pending</option>
+<option>Paid</option>
+<option>Partial</option>
+
+</select>
+
+<input
+id="transportName"
+placeholder="Transport Name">
+
+<input
+id="vehicleNo"
+placeholder="Vehicle Number">
+
+<input
+id="ewayBill"
+placeholder="E-Way Bill Number">
+
+</div>
+
+<div class="card">
+
+<h2>Add Job Work Item</h2>
+
+<input
+id="itemDescription"
+placeholder="Style Name / Description">
+
+<div class="grid2">
+
+<input
+id="itemHSN"
+value="9988">
+
+<input
+id="itemQty"
+type="number"
+placeholder="Qty">
+
+</div>
+
+<div class="grid2">
+
+<input
+id="itemRate"
+type="number"
+placeholder="Rate">
+
+<select id="itemGST">
+
+<option value="5">5%</option>
+<option value="12">12%</option>
+<option value="18">18%</option>
+
+</select>
+
+</div>
+
+<button id="addItemBtn">
+Add Item
+</button>
+
+</div>
+
+</div>
+
+<!-- RIGHT -->
+
+<div class="preview-panel">
+
+<div class="invoice-preview">
+
+<div class="invoice-header">
+
+<div>
+
+<h1>
+S S TEXTILE
+</h1>
+
+<p>
+Precision In Every Stitch
+</p>
+
+</div>
+
+<div>
+
+<h3>
+GST TAX INVOICE
+</h3>
+
+<p>
+GSTIN :
+24BRXPM6996G1ZT
+</p>
+
+</div>
+
+</div>
+
+<hr>
+
+<div class="invoice-meta">
+
+<div>
+
+<p>
+Invoice No
+</p>
+
+<h4 id="previewInvoiceNo">
+SST000001
+</h4>
+
+</div>
+
+<div>
+
+<p>
+Invoice Date
+</p>
+
+<h4 id="previewDate">
+24-06-2026
+</h4>
+
+</div>
+
+</div>
+
+<hr>
+
+<div class="billto">
+
+<h3>
+Bill To
+</h3>
+
+<p id="previewCustomer">
+Customer Name
+</p>
+
+<p id="previewAddress">
+Customer Address
+</p>
+
+</div>
+
+<table class="preview-table">
+
+<thead>
+
+<tr>
+
+<th>Description</th>
+<th>Qty</th>
+<th>Rate</th>
+<th>Amount</th>
+
+</tr>
+
+</thead>
+
+<tbody id="previewItems">
+
+</tbody>
+
+</table>
+
+<div class="summary">
+
+<div>
+Subtotal
+<span id="subtotal">
+₹0
+</span>
+</div>
+
+<div>
+CGST
+<span id="cgst">
+₹0
+</span>
+</div>
+
+<div>
+SGST
+<span id="sgst">
+₹0
+</span>
+</div>
+
+<div class="grand">
+
+Grand Total
+
+<span id="grandTotal">
+₹0
+</span>
+
+</div>
+
+</div>
+
+<div class="bank-box">
+
+<h4>
+Company Bank Details
+</h4>
+
+<p>
+HDFC Bank
+</p>
+
+<p>
+A/C : 50200087857010
+</p>
+
+<p>
+IFSC : HDFC000095
+</p>
+
+</div>
+
+<div class="signature">
+
+FOR S S TEXTILE
+
+<br><br><br>
+
+Authorized Signatory
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
